@@ -8,6 +8,7 @@ const states = {
     avatar: document.getElementById("card_image"),
     name: document.getElementById("card_name"),
     type: document.getElementById("card_type"),
+    cardDetails: document.querySelector(".card_details"),
   },
   cardsInfield: {
     player: document.getElementById("player-field-card"),
@@ -84,7 +85,9 @@ async function setCardsField(cardId) {
 
   let computerCardId = await getRandomCardId()
 
-  await showHiddenCardFieldsImages(true)
+  // await showHiddenCardFieldsImages(true)
+  states.cardsInfield.player.style.display = "block"
+  states.cardsInfield.computer.style.display = "block"
 
   await hiddenCardsDetails()
 
@@ -101,17 +104,17 @@ async function drawCardsInField(cardId, computerCardId) {
   states.cardsInfield.computer.src = cardData[computerCardId].img
 }
 
-async function showHiddenCardFieldsImages(value) {
-  if (value === tue) {
-    states.cardsInfield.player.style.display = "block"
-    states.cardsInfield.computer.style.display = "block"
-  }
+// async function showHiddenCardFieldsImages(value) {
+//   if (value === true) {
+//     states.cardsInfield.player.style.display = "block"
+//     states.cardsInfield.computer.style.display = "block"
+//   }
 
-  if (value === false) {
-    states.cardsInfield.player.style.display = "none"
-    states.cardsInfield.computer.style.display = "none"
-  }
-}
+//   if (value === false) {
+//     states.cardsInfield.player.style.display = "none"
+//     states.cardsInfield.computer.style.display = "none"
+//   }
+// }
 
 async function hiddenCardsDetails() {
   states.cardSprites.avatar.src = ""
@@ -150,7 +153,7 @@ async function removeAllCardsImage() {
   let imgElements = computerBox.querySelectorAll("img")
   imgElements.forEach((img) => img.remove())
 
-  cards = states.playerSides.playerBox
+  // cards = states.playerSides.playerBox
   imgElements = playerBox.querySelectorAll("img")
   imgElements.forEach((img) => img.remove())
 }
@@ -186,10 +189,7 @@ async function resetDuel() {
 }
 
 function init() {
-  const backgroundAudio = document.getElementById("bg-audio")
-  backgroundAudio.play()
-
-  showHiddenCardFieldsImages(false)
+  // showHiddenCardFieldsImages(false)
 
   drawCards(5, states.playerSides.player)
   drawCards(5, states.playerSides.computer)
